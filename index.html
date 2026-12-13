@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاضر Hader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ec4899">
+<meta name="description" content="حاضر Hader - منصة إدارة حضور الطلاب والمصاريف للمدرسين">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حاضر">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ec4899;--pd:#be185d;--pl:#fdf2f8;--p2:#fbcfe8;--tx:#4a1d36;--mu:#9d6b86}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,system-ui,sans-serif;background:var(--pl);color:var(--tx);min-height:100vh}
+button,input,select{font:inherit}
+input,select{padding:10px 12px;border:2px solid var(--p2);border-radius:12px;background:#fff;color:var(--tx);width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid #f9a8d4;border-color:var(--p)}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--mu);font-weight:700}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--pd)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pd)}
+.btn:disabled{opacity:.6}
+.btn.g{background:#fff;color:var(--pd);border:2px solid var(--p2);box-shadow:none}
+.btn.r{background:#ef4444;box-shadow:0 4px 0 #b91c1c}
+.btn.s{padding:6px 12px;font-size:.85rem;box-shadow:none}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 6px 20px #ec489922}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.card{background:#fff;border-radius:20px;padding:18px;text-align:center;border:2px solid var(--p2)}
+.card b{display:block;font-size:2.4rem;color:var(--p);line-height:1.2}
+.card span{font-size:2rem}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px;text-align:start;border-bottom:1px solid var(--p2);white-space:nowrap}
+th{color:var(--mu);font-size:.85rem}
+.badge{padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--p2);color:var(--pd)}
+.badge.ok{background:#dcfce7;color:#15803d}.badge.no{background:#fee2e2;color:#b91c1c}
+h2{margin-bottom:14px;color:var(--pd)}h3{margin-bottom:10px}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(#fce7f3,#fbcfe8);padding:20px}
+.lbox{background:#fff;border-radius:28px;padding:26px;width:min(380px,100%);text-align:center;display:grid;gap:12px;box-shadow:0 14px 40px #ec489940}
+.lbox h1{font-size:2.6rem;color:var(--p);font-weight:900;line-height:1}
+.lbox small{color:var(--mu)}
+.err{color:#b91c1c;font-weight:700;min-height:1.4em}
+.bear{width:120px;height:120px}
+.bear.big{width:150px;height:150px;margin:auto;animation:bob 3s ease-in-out infinite}
+.bear.mini{width:40px;height:40px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.tear{animation:tear 1s infinite}
+@keyframes tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(24px);opacity:0}}
+.bear.sad{animation:shake .4s infinite}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+.bear.happy{animation:hop .5s 3}
+@keyframes hop{50%{transform:translateY(-14px) scale(1.06)}}
+.top{position:fixed;inset:0 0 auto 0;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:#fff;display:flex;align-items:center;gap:10px;z-index:20;border-bottom:2px solid var(--p2)}
+.top b{color:var(--p);font-size:1.3rem;font-weight:900}
+.sw{position:relative;flex:1;max-width:440px;min-width:0;margin-inline:auto}
+.sw input{padding:8px 14px;border-radius:99px;background:var(--pl)}
+.qr{position:absolute;inset-inline:0;top:calc(100% + 6px);background:#fff;border:2px solid var(--p2);border-radius:16px;max-height:60vh;overflow-y:auto;box-shadow:0 10px 30px #ec489933;z-index:40}
+.qr button{display:block;width:100%;text-align:start;background:none;border:0;padding:9px 12px;cursor:pointer;color:var(--tx);border-bottom:1px solid var(--p2)}
+.qr button:hover{background:var(--pl)}
+.qr small{display:block;color:var(--mu)}
+.qr h4{padding:6px 12px;background:var(--pl);color:var(--pd);font-size:.8rem}
+.un{max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:800px){.un{display:none}.top{gap:6px;padding-inline:8px}}
+#mb{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+aside{position:fixed;inset-block:calc(56px + env(safe-area-inset-top)) 0;inset-inline-start:0;width:230px;background:#fff;padding:12px;overflow-y:auto;z-index:15;border-inline-end:2px solid var(--p2);display:grid;align-content:start;gap:4px}
+aside button{background:none;border:0;text-align:start;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--tx);font-weight:700}
+aside button.on{background:var(--p);color:#fff}
+aside button:not(.on):hover{background:var(--pl)}
+main{margin-inline-start:230px;padding:calc(76px + env(safe-area-inset-top)) 18px 40px;max-width:1100px}
+@media(max-width:800px){#mb{display:block}aside{transform:translateX(100%);transition:.2s}[dir=ltr] aside{transform:translateX(-100%)}aside.open{transform:none!important}main{margin-inline-start:0}}
+.stage{display:flex;align-items:center;justify-content:center;gap:18px;background:#fff;border-radius:18px;padding:12px;margin-bottom:16px;border:2px dashed var(--p2)}
+.hw{font-size:2.6rem;font-weight:900;color:var(--p)}
+.hw.pulse{animation:hop .5s 3}
+.fl{position:fixed;font-size:1.7rem;pointer-events:none;z-index:99;animation:fly 1.7s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-190px) scale(1.4);opacity:0}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--p2);flex-wrap:wrap}
+.row>div{display:flex;gap:8px}
+.toast{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:fit-content;max-width:90%;background:var(--tx);color:#fff;padding:10px 18px;border-radius:99px;z-index:100;font-weight:700}
+.toast.bad{background:#b91c1c}
+.hide{display:none}
+.empty{text-align:center;color:var(--mu);padding:18px}
+@media print{.top,aside,.noprint{display:none!important}main{margin:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
+<script>
+/* ============ إعداد Firebase ==const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyAkudKOTuteNHBtLZjdijj-7JtCU-z0Xy8',
+  authDomain: 'hader-7be42.firebaseapp.com',
+  projectId: 'hader-7be42',
+  storageBucket: 'hader-7be42.firebasestorage.app',
+  messagingSenderId: '306307567366',
+  appId: '1:306307567366:web:9e3e4b2a94e85479a55887'
+};========== */
+
+  
+/* ======================================== */
+
+const FIREBASE_READY = !Object.values(FIREBASE_CONFIG).some(v => String(v).includes('YOUR-'));
+const sb=firebaseClient(FIREBASE_CONFIG);
+const sb2=firebaseClient(FIREBASE_CONFIG,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'hader-tmp'}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>ld(new Date());
+const addM=(d,n)=>{const x=new Date(d+'T12:00');x.setMonth(x.getMonth()+n);return ld(x)};
+const norm=p=>String(p||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dayName=d=>DAYS[new Date(d+'T12:00').getDay()];
+const EN={'لوحة التحكم':'Dashboard','الطلاب':'Students','المجموعات':'Groups','الحضور':'Attendance','التقارير':'Reports','المصاريف الشهرية':'Monthly fees','سلة المهملات':'Trash','النسخ الاحتياطي':'Backup','الإعدادات':'Settings','عدد الطلاب':'Students','عدد المجموعات':'Groups','حضور اليوم':"Today's attendance",'إضافة طالب':'Add student','إضافة مجموعة':'Add group','خروج':'Logout','حفظ':'Save','حذف':'Delete','استعادة':'Restore','إدارة المدرسين':'Teachers','سعر الاشتراك':'Subscription price','اشتراك المدرسين':'Subscriptions','تقارير المدرسين':'Teachers reports','دخول':'Login','غايب':'Absent','الاسم':'Name','تجديد':'Renew','استعادة المحذوفات':'Restore all','نسخ احتياطي':'Backup now','استعادة النسخة الاحتياطية':'Restore backup','إضافة مصاريف':'Add fee','إضافة مدرس':'Add teacher','رقم التليفون':'Phone number','الباسورد':'Password','إيقاف':'Suspend','تفعيل':'Activate'};
+let lang=localStorage.getItem('hl')||'ar';
+const T=s=>lang==='en'&&EN[s]||s;
+const applyLang=()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl'};
+let S={att:{date:today(),group:''},ex:{m:new Date().getMonth()+1,y:new Date().getFullYear()},dr:[],view:''},D={},rt=null,deferred=null;
+const A={},C={},V={};
+const opts=(arr,sel,k='name')=>arr.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x[k])}</option>`).join('');
+const gr=()=>D.groups.filter(x=>!x.deleted_at),st=()=>D.students.filter(x=>!x.deleted_at);
+const gname=id=>(D.groups.find(g=>g.id===id)||{}).name||'—';
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+const ok=r=>{if(r.error){toast(r.error.message,1);return false}return true};
+
+function bear(m='idle',cls=''){
+  const eyes=m==='happy'?'<path d="M36 56q7-10 14 0M70 56q7-10 14 0" stroke="#831843" stroke-width="4" fill="none" stroke-linecap="round"/>'
+   :m==='sad'?'<path d="M34 50l16 4M86 50l-16 4" stroke="#831843" stroke-width="3" stroke-linecap="round"/><path d="M38 58q7 7 14 0M68 58q7 7 14 0" stroke="#831843" stroke-width="4" fill="none" stroke-linecap="round"/>'
+   :'<circle cx="43" cy="57" r="5" fill="#831843"/><circle cx="77" cy="57" r="5" fill="#831843"/>';
+  const mouth=m==='sad'?'<path d="M50 94q10-9 20 0" stroke="#831843" stroke-width="4" fill="none" stroke-linecap="round"/>':'<path d="M50 84q10 10 20 0" stroke="#831843" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  const tears=m==='sad'?'<path class="tear" d="M40 64q-6 10 0 14q6-4 0-14z" fill="#60a5fa"/><path class="tear" style="animation-delay:.4s" d="M80 64q-6 10 0 14q6-4 0-14z" fill="#60a5fa"/>':'';
+  return `<svg class="bear ${m} ${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="25" cy="28" r="17" fill="#f9a8d4"/><circle cx="95" cy="28" r="17" fill="#f9a8d4"/><circle cx="25" cy="28" r="9" fill="#fbcfe8"/><circle cx="95" cy="28" r="9" fill="#fbcfe8"/><circle cx="60" cy="65" r="45" fill="#f472b6"/><ellipse cx="60" cy="80" rx="21" ry="16" fill="#fce7f3"/><ellipse cx="60" cy="73" rx="7" ry="5" fill="#831843"/><circle cx="30" cy="74" r="6" fill="#fda4af" opacity=".7"/><circle cx="90" cy="74" r="6" fill="#fda4af" opacity=".7"/>${eyes}${mouth}${tears}</svg>`;
+}
+function spawn(el,chars,n=9){
+  if(!el)return;const r=el.getBoundingClientRect();
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fl';s.textContent=chars[i%chars.length];
+    s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+r.height/2)+'px';
+    s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.animationDelay=(i*70)+'ms';document.body.append(s);setTimeout(()=>s.remove(),2200)}
+}
+
+/* ---------- الدخول ---------- */
+function loginScreen(msg){
+  $('#app').innerHTML=`<div class="login"><div class="lbox">${bear('happy','big')}<h1>حاضر</h1><small>Hader</small>
+  <input id="lp" placeholder="${T('رقم التليفون')}" inputmode="tel" autocomplete="username">
+  <input id="lw" type="password" placeholder="${T('الباسورد')}" autocomplete="current-password">
+  <button class="btn" id="lb" data-a="login">${T('دخول')}</button><div class="err" id="le">${esc(msg||'')}</div>
+  ${!FIREBASE_READY?'<div class="err">ضيفي إعدادات Firebase أول ملف index.html</div>':''}
+  <button class="btn g s ${deferred?'':'hide'}" id="inst" data-a="install">📲 تثبيت التطبيق</button></div></div>`;
+}
+A.login=async()=>{
+  const p=norm($('#lp').value),w=$('#lw').value,e=$('#le');
+  if(!p||!w){e.textContent='اكتبي رقم التليفون والباسورد';return}
+  $('#lb').disabled=true;e.textContent='';
+  const {data,error}=await sb.auth.signInWithPassword({email:p+'@hader.app',password:w});
+  if(error){$('#lb').disabled=false;e.textContent='رقم التليفون أو الباسورد غلط';return}
+  await enter(data.user);
+};
+A.logout=async()=>{if(rt){await sb.removeChannel(rt);rt=null}await sb.auth.signOut();S.view='';S.u=S.t=S.tid=null;loginScreen()};
+A.install=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#inst')?.classList.add('hide')}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst')?.classList.remove('hide')});
+
+const myT=async uid=>(await sb.from('teachers').select('*').eq('user_id',uid).maybeSingle()).data;
+const dl=d=>Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5)+1;
+function tinfo(t){
+  if(!t.is_active)return{ok:0,l:'موقوف',c:'no'};
+  if(t.sub_end&&t.sub_end>=today())return{ok:1,l:`مشترك — باقي ${dl(t.sub_end)} يوم`,c:'ok'};
+  if(!t.trial_start)return{ok:1,l:'فترة مجانية — لسه ماسجلش دخول (7 أيام)',c:''};
+  if(t.trial_end>=today())return{ok:1,l:`فترة مجانية — باقي ${dl(t.trial_end)} يوم`,c:''};
+  return{ok:0,l:t.sub_end?'انتهى الاشتراك':'انتهت الفترة المجانية',c:'no'};
+}
+function blockMsg(t){
+  if(!t||!t.is_active)return 'حسابك موقوف، كلمي صاحبة المنصة';
+  if(tinfo(t).ok)return '';
+  return t.sub_end?'انتهى اشتراكك، جدد اشتراكك':'انتهت الفترة المجانية، جدد اشتراكك';
+}
+async function enter(u){
+  const {data:p}=await sb.from('users').select('*').eq('id',u.id).maybeSingle();
+  if(!p){await sb.auth.signOut();return loginScreen('الحساب غير مفعل')}
+  S.u=p;
+  if(p.role==='teacher'){
+    let t=await myT(u.id);
+    if(t&&t.is_active&&!t.trial_start){await sb.rpc('start_trial');t=await myT(u.id)}
+    const bl=blockMsg(t);
+    if(bl){await sb.auth.signOut();return loginScreen(bl)}
+    S.t=t;S.tid=t.id;
+  }
+  await load();shell();go(S.view||(p.role==='owner'?'teachers':'dash'));subscribe();
+}
+async function load(){
+  const names=S.u.role==='owner'?['teachers','settings']:['groups','subjects','students','attendance','expenses'];
+  const r=await Promise.all(names.map(n=>sb.from(n).select('*').range(0,9999)));
+  names.forEach((n,i)=>D[n]=r[i].data||[]);
+  if(S.u.role==='teacher'){const t=await myT(S.u.id),bl=blockMsg(t);if(bl){await A.logout();loginScreen(bl);return}S.t=t}
+}
+function subscribe(){
+  if(rt)return;
+  rt=sb.channel('hader').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(S.tm);S.tm=setTimeout(refresh,400)}).subscribe();
+}
+async function refresh(){await load();const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&$('#mn')?.contains(a))return;render()}
+const reload=async()=>{await load();render()};
+
+/* ---------- الهيكل ---------- */
+const NAV={
+  teacher:[['dash','🏠','لوحة التحكم'],['students','👧','الطلاب'],['groups','👥','المجموعات'],['att','✅','الحضور'],['reports','📊','التقارير'],['exp','💰','المصاريف الشهرية'],['trash','🗑️','سلة المهملات'],['backup','💾','النسخ الاحتياطي'],['settings','⚙️','الإعدادات']],
+  owner:[['teachers','👩‍🏫','إدارة المدرسين'],['price','🏷️','سعر الاشتراك'],['subs','📅','اشتراك المدرسين'],['settings','⚙️','الإعدادات']]};
+function shell(){
+  $('#app').innerHTML=`<header class="top"><button id="mb" data-a="menu" aria-label="menu">☰</button>${bear('happy','mini')}<b>حاضر</b><div class="sw"><input id="q" type="search" placeholder="🔍 Search - بحث" autocomplete="off" aria-label="Search - بحث"><div id="qr" class="qr hide"></div></div><span class="un">${esc(S.u.name)}</span><button class="btn g s" data-a="logout">${T('خروج')}</button></header>
+  <aside id="sb">${NAV[S.u.role].map(n=>`<button data-a="go" data-v="${n[0]}">${n[1]} ${T(n[2])}</button>`).join('')}<button class="${deferred?'':'hide'}" data-a="install">📲 تثبيت التطبيق</button></aside><main id="mn"></main>`;
+}
+A.menu=()=>$('#sb').classList.toggle('open');
+A.go=d=>go(d.v);
+function go(v){S.view=v;$('#sb')?.classList.remove('open');render()}
+function render(){
+  const m=$('#mn');if(!m)return;
+  document.querySelectorAll('aside button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  (V[S.view]||V.dash||V.teachers)(m);
+}
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset,b)});
+addEventListener('change',e=>{const c=e.target.dataset.c;if(c&&C[c])C[c](e.target.value,e.target)});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.lbox'))A.login()});
+
+/* ---------- لوحة المدرس ---------- */
+V.dash=m=>{
+  const pres=D.attendance.filter(a=>a.date===today()&&a.status==='present').length;
+  const card=(i,l,n)=>`<div class="card"><span>${i}</span><b>${n}</b>${T(l)}</div>`;
+  m.innerHTML=`<h2>${T('لوحة التحكم')}</h2><div class="cards">${card('👧','عدد الطلاب',st().length)}${card('👥','عدد المجموعات',gr().length)}${card('✅','حضور اليوم',pres)}</div><div class="box" style="text-align:center">${bear('happy')}<p>أهلًا ${esc(S.u.name)} 💗</p>${S.t?`<span class="badge ${tinfo(S.t).c}">${tinfo(S.t).l}</span>`:''}</div>`;
+};
+V.students=m=>{
+  const rows=st().map(s=>`<tr><td>${esc(s.name)}</td><td dir="ltr">${esc(s.parent_phone)}</td><td>${esc(gname(s.group_id))}</td><td><button class="btn r s" data-a="del" data-t="students" data-id="${s.id}">${T('حذف')}</button></td></tr>`).join('');
+  m.innerHTML=`<h2>${T('الطلاب')}</h2><div class="box form"><label>اسم الطالب<input id="sn"></label><label>رقم ولي الأمر<input id="sp" inputmode="tel"></label><label>المجموعة<select id="sg">${opts(gr())}</select></label><button class="btn" data-a="addStu">${T('إضافة طالب')}</button></div>
+  <div class="box tw">${rows?`<table><tr><th>الاسم</th><th>ولي الأمر</th><th>المجموعة</th><th></th></tr>${rows}</table>`:'<div class="empty">مفيش طلاب لسه، ضيفي أول طالب</div>'}</div>`;
+};
+A.addStu=async()=>{
+  const n=$('#sn').value.trim(),g=$('#sg').value;
+  if(!n)return toast('اكتبي اسم الطالب',1);if(!g)return toast('ضيفي مجموعة الأول',1);
+  if(ok(await sb.from('students').insert({teacher_id:S.tid,name:n,parent_phone:norm($('#sp').value),group_id:g}))){toast('تمت الإضافة 💗');reload()}
+};
+A.del=async d=>{if(ok(await sb.from(d.t).update({deleted_at:new Date().toISOString()}).eq('id',d.id))){toast('راح لسلة المهملات 🗑️');reload()}};
+V.groups=m=>{
+  const rows=gr().map(g=>`<tr><td>${esc(g.name)}</td><td>${esc((D.subjects.find(s=>s.id===g.subject_id)||{}).name||'—')}</td><td>${esc(g.language)}</td><td>${st().filter(s=>s.group_id===g.id).length}</td><td><button class="btn r s" data-a="del" data-t="groups" data-id="${g.id}">${T('حذف')}</button></td></tr>`).join('');
+  m.innerHTML=`<h2>${T('المجموعات')}</h2><div class="box form"><label>اسم المجموعة<input id="gn"></label><label>المادة<select id="gs">${opts(D.subjects)}<option value="__new">➕ مادة جديدة...</option></select></label><label>اللغة<select id="gl"><option>عربي</option><option>English</option><option>Français</option><option>Deutsch</option></select></label><button class="btn" data-a="addGrp">${T('إضافة مجموعة')}</button></div>
+  <div class="box tw">${rows?`<table><tr><th>المجموعة</th><th>المادة</th><th>اللغة</th><th>الطلاب</th><th></th></tr>${rows}</table>`:'<div class="empty">مفيش مجموعات لسه</div>'}</div>`;
+};
+A.addGrp=async()=>{
+  const n=$('#gn').value.trim();let sid=$('#gs').value;if(!n)return toast('اكتبي اسم المجموعة',1);
+  if(sid==='__new'){const nm=(prompt('اسم المادة الجديدة؟')||'').trim();if(!nm)return;
+    const r=await sb.from('subjects').insert({teacher_id:S.tid,name:nm}).select().single();if(!ok(r))return;sid=r.data.id}
+  if(ok(await sb.from('groups').insert({teacher_id:S.tid,name:n,subject_id:sid||null,language:$('#gl').value}))){toast('تمت الإضافة 💗');reload()}
+};
+V.att=m=>{
+  const a=S.att,gs=gr();if(!a.group&&gs[0])a.group=gs[0].id;
+  const studs=st().filter(s=>s.group_id===a.group);
+  const rows=studs.map(s=>{const cur=(D.attendance.find(x=>x.student_id===s.id&&x.date===a.date)||{}).status;
+    return `<div class="row"><b>${esc(s.name)}</b><div><button class="btn s ${cur==='present'?'':'g'}" data-a="mark" data-id="${s.id}" data-s="present">✅ حاضر</button><button class="btn s ${cur==='absent'?'r':'g'}" data-a="mark" data-id="${s.id}" data-s="absent">❌ ${T('غايب')}</button></div></div>`}).join('');
+  m.innerHTML=`<h2>${T('الحضور')}</h2><div class="box form"><label>اليوم<select data-c="attDay">${DAYS.map((d,i)=>`<option value="${i}" ${d===dayName(a.date)?'selected':''}>${d}</option>`).join('')}</select></label><label>التاريخ<input type="date" value="${a.date}" data-c="attDate"></label><label>المجموعة<select data-c="attGroup">${opts(gs,a.group)}</select></label></div>
+  <div class="stage"><div id="bb">${bear('idle')}</div><div class="hw" id="hw">حاضر</div></div>
+  <div class="box">${gs.length?rows||'<div class="empty">مفيش طلاب في المجموعة دي</div>':'<div class="empty">ضيفي مجموعة وطلاب الأول</div>'}</div>`;
+};
+C.attDate=v=>{if(v){S.att.date=v;render()}};
+C.attGroup=v=>{S.att.group=v;render()};
+C.attDay=v=>{const d=new Date(S.att.date+'T12:00');d.setDate(d.getDate()-((d.getDay()-(+v)+7)%7));S.att.date=ld(d);render()};
+A.mark=async d=>{
+  const s=D.students.find(x=>x.id===d.id);
+  const r=await sb.from('attendance').upsert({teacher_id:S.tid,student_id:d.id,group_id:s.group_id,date:S.att.date,day:dayName(S.att.date),status:d.s},{onConflict:'student_id,date'}).select().single();
+  if(!ok(r))return;
+  D.attendance=D.attendance.filter(x=>!(x.student_id===d.id&&x.date===S.att.date));D.attendance.push(r.data);
+  render();
+  const sad=d.s==='absent',bb=$('#bb'),hw=$('#hw');
+  bb.innerHTML=bear(sad?'sad':'happy');
+  if(sad)spawn(bb,['💔','😢','💧'],8);else{spawn(bb,['💖','💗','💕'],8);spawn(hw,['💖','💗','💕'],6);hw.classList.add('pulse')}
+  clearTimeout(S.bt);S.bt=setTimeout(()=>{const b=$('#bb');if(b)b.innerHTML=bear('idle');$('#hw')?.classList.remove('pulse')},2600);
+};
+/* ---------- التقارير ---------- */
+function rep(sts,grs,att,month){
+  if(month)att=att.filter(a=>a.date.startsWith(month));
+  const pct=(p,a)=>p+a?Math.round(p*100/(p+a))+'%':'—';
+  const cnt=(x,s)=>x.filter(a=>a.status===s).length;
+  const g=grs.map(g=>{const x=att.filter(a=>a.group_id===g.id),p=cnt(x,'present'),ab=cnt(x,'absent');return `<tr><td>${esc(g.name)}</td><td>${sts.filter(s=>s.group_id===g.id).length}</td><td>${new Set(x.map(a=>a.date)).size}</td><td>${p}</td><td>${ab}</td><td><span class="badge">${pct(p,ab)}</span></td></tr>`}).join('');
+  const s=sts.map(s=>{const x=att.filter(a=>a.student_id===s.id),p=cnt(x,'present'),ab=cnt(x,'absent');return `<tr><td>${esc(s.name)}</td><td>${esc((grs.find(g=>g.id===s.group_id)||{}).name||'—')}</td><td>${p}</td><td>${ab}</td><td><span class="badge ${p+ab&&p/(p+ab)<.6?'no':'ok'}">${pct(p,ab)}</span></td></tr>`}).join('');
+  return `<div class="box tw"><h3>📊 تقرير كل مجموعة</h3><table><tr><th>المجموعة</th><th>الطلاب</th><th>الحصص</th><th>حضور</th><th>غياب</th><th>النسبة</th></tr>${g||'<tr><td colspan="6" class="empty">لا يوجد</td></tr>'}</table></div>
+  <div class="box tw"><h3>👧 تقرير كل طالب</h3><table><tr><th>الطالب</th><th>المجموعة</th><th>حضور</th><th>غياب</th><th>النسبة</th></tr>${s||'<tr><td colspan="5" class="empty">لا يوجد</td></tr>'}</table></div>`;
+}
+V.reports=m=>{
+  m.innerHTML=`<h2>${T('التقارير')}</h2><div class="box form noprint"><label>الشهر (اختياري)<input type="month" id="rm" value="${S.rm||''}" data-c="rm"></label><button class="btn g" onclick="print()">🖨️ طباعة</button></div>${rep(st(),gr(),D.attendance,S.rm)}`;
+};
+C.rm=v=>{S.rm=v;render()};
+/* ---------- المصاريف ---------- */
+V.exp=m=>{
+  const {m:mo,y}=S.ex,sts=st();
+  const saved=D.expenses.filter(e=>!e.deleted_at&&e.month===mo&&e.year===y);
+  const sum=p=>saved.filter(e=>e.paid===p).reduce((a,e)=>a+Number(e.amount),0);
+  m.innerHTML=`<h2>${T('المصاريف الشهرية')}</h2><div class="box form"><label>الشهر<select data-c="exm">${MONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mo?'selected':''}>${n}</option>`).join('')}</select></label><label>السنة<select data-c="exy">${[y-2,y-1,y,y+1].map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select></label></div>
+  <div class="box form"><label>اسم الطالب<select id="es">${opts(sts)}</select></label><label>المبلغ<input id="ea" type="number" min="0" inputmode="decimal"></label><label>حالة الدفع<select id="ep"><option value="1">مدفوع</option><option value="0">مش مدفوع</option></select></label><button class="btn g" data-a="addDr">➕ ${T('إضافة مصاريف')}</button></div>
+  ${S.dr.length?`<div class="box"><h3>جاهز للحفظ (${S.dr.length})</h3>${S.dr.map((d,i)=>`<div class="row"><span>${esc(d.student_name)} — ${d.amount} — ${d.paid?'مدفوع':'مش مدفوع'} (${MONTHS[d.month-1]} ${d.year})</span><button class="btn g s" data-a="rmDr" data-i="${i}">✖</button></div>`).join('')}<br><button class="btn" data-a="saveDr">💾 ${T('حفظ')}</button></div>`:''}
+  <div class="cards"><div class="card"><span>✅</span><b>${sum(true)}</b>مدفوع</div><div class="card"><span>⏳</span><b>${sum(false)}</b>مش مدفوع</div></div>
+  <div class="box tw">${saved.length?`<table><tr><th>الطالب</th><th>المبلغ</th><th>الحالة</th><th></th></tr>${saved.map(e=>`<tr><td>${esc(e.student_name)}</td><td>${e.amount}</td><td><button class="badge ${e.paid?'ok':'no'}" style="border:0;cursor:pointer" data-a="tpaid" data-id="${e.id}" data-p="${e.paid}">${e.paid?'مدفوع':'مش مدفوع'}</button></td><td><button class="btn r s" data-a="del" data-t="expenses" data-id="${e.id}">${T('حذف')}</button></td></tr>`).join('')}</table>`:'<div class="empty">مفيش مصاريف في الشهر ده</div>'}</div>`;
+};
+C.exm=v=>{S.ex.m=+v;render()};C.exy=v=>{S.ex.y=+v;render()};
+A.addDr=()=>{
+  const s=D.students.find(x=>x.id===$('#es').value),a=parseFloat($('#ea').value);
+  if(!s)return toast('اختاري طالب',1);if(!(a>=0))return toast('اكتبي المبلغ',1);
+  S.dr.push({student_id:s.id,student_name:s.name,amount:a,paid:$('#ep').value==='1',month:S.ex.m,year:S.ex.y});render();
+};
+A.rmDr=d=>{S.dr.splice(+d.i,1);render()};
+A.saveDr=async()=>{if(ok(await sb.from('expenses').insert(S.dr.map(d=>({...d,teacher_id:S.tid}))))){S.dr=[];toast('تم الحفظ 💗');reload()}};
+A.tpaid=async d=>{if(ok(await sb.from('expenses').update({paid:d.p!=='true'}).eq('id',d.id)))reload()};
+/* ---------- سلة المهملات ---------- */
+V.trash=m=>{
+  const items=[['students','طالب',D.students],['groups','مجموعة',D.groups],['expenses','مصروف',D.expenses]].flatMap(([t,l,arr])=>arr.filter(x=>x.deleted_at).map(x=>({t,l,x})));
+  m.innerHTML=`<h2>${T('سلة المهملات')}</h2><div class="box">${items.length?`<button class="btn" data-a="restoreAll">♻️ ${T('استعادة المحذوفات')}</button><br><br>`+items.map(i=>`<div class="row"><span><span class="badge">${i.l}</span> ${esc(i.t==='expenses'?i.x.student_name+' - '+i.x.amount:i.x.name)}</span><div><button class="btn s" data-a="restore" data-t="${i.t}" data-id="${i.x.id}">${T('استعادة')}</button><button class="btn r s" data-a="purge" data-t="${i.t}" data-id="${i.x.id}">حذف نهائي</button></div></div>`).join(''):'<div class="empty">السلة فاضية 🧸</div>'}</div>`;
+};
+A.restore=async d=>{if(ok(await sb.from(d.t).update({deleted_at:null}).eq('id',d.id))){toast('تمت الاستعادة');reload()}};
+A.purge=async d=>{if(confirm('حذف نهائي؟ مش هتقدري ترجعيه'))if(ok(await sb.from(d.t).delete().eq('id',d.id)))reload()};
+A.restoreAll=async()=>{for(const t of['students','groups','expenses'])if(!ok(await sb.from(t).update({deleted_at:null}).not('deleted_at','is',null)))return;toast('تمت استعادة الكل 💗');reload()};
+/* ---------- النسخ الاحتياطي ---------- */
+V.backup=m=>{
+  m.innerHTML=`<h2>${T('النسخ الاحتياطي')}</h2><div class="box" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-a="backup">💾 ${T('نسخ احتياطي')}</button><button class="btn g" data-a="pickRestore">📂 ${T('استعادة النسخة الاحتياطية')}</button><input type="file" id="rf" accept=".json,application/json" class="hide" data-c="restoreFile"></div>`;
+};
+A.backup=()=>{
+  const o={app:'hader',v:1,at:new Date().toISOString(),subjects:D.subjects.filter(x=>x.teacher_id),groups:D.groups,students:D.students,attendance:D.attendance,expenses:D.expenses};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=`hader-backup-${today()}.json`;a.click();toast('تم تحميل النسخة الاحتياطية 💗');
+};
+A.pickRestore=()=>$('#rf').click();
+C.restoreFile=async(v,el)=>{
+  const f=el.files[0];if(!f||!confirm('هترجّعي البيانات من الملف ده. متأكدة؟'))return;
+  try{const o=JSON.parse(await f.text());if(o.app!=='hader')throw Error('ملف غير صالح');
+    for(const [t,k] of [['subjects','subjects'],['groups','groups'],['students','students'],['attendance','attendance'],['expenses','expenses']]){
+      const rows=(o[k]||[]).map(r=>({...r,teacher_id:S.tid}));if(rows.length&&!ok(await sb.from(t).upsert(rows,{onConflict:'id'})))return}
+    toast('تمت الاستعادة 💗');reload()}catch(e){toast(e.message,1)}
+};
+/* ---------- الإعدادات ---------- */
+V.settings=m=>{
+  m.innerHTML=`<h2>${T('الإعدادات')}</h2><div class="box form"><label>لغة الخصوصية<select data-c="lang"><option value="ar" ${lang==='ar'?'selected':''}>عربي</option><option value="en" ${lang==='en'?'selected':''}>English</option></select></label></div>
+  <div class="box form"><label>${T('الاسم')}<input id="un" value="${esc(S.u.name)}"></label><label>باسورد جديد (اتركيه فاضي لو مش هتغيريه)<input id="up" type="password" autocomplete="new-password"></label><button class="btn" data-a="saveSet">${T('حفظ')}</button></div>`;
+};
+C.lang=v=>{lang=v;localStorage.setItem('hl',v);applyLang();shell();render()};
+A.saveSet=async()=>{
+  const n=$('#un').value.trim(),p=$('#up').value;
+  if(n&&n!==S.u.name){if(!ok(await sb.rpc('update_my_name',{n})))return;S.u.name=n}
+  if(p){if(p.length<6)return toast('الباسورد 6 حروف على الأقل',1);if(!ok(await sb.auth.updateUser({password:p})))return}
+  toast('تم الحفظ 💗');shell();render();
+};
+/* ---------- لوحة صاحبة المنصة: الاشتراكات فقط (مفيش أي بيانات شغل للمدرسين) ---------- */
+const price=()=>(D.settings.find(x=>x.key==='price')||{}).value||'0';
+V.teachers=m=>{
+  const rows=D.teachers.map(t=>{const i=tinfo(t);return `<tr><td>${esc(t.name)}</td><td dir="ltr">${esc(t.phone)}</td><td><span class="badge ${i.c}">${i.l}</span></td><td><button class="btn g s" data-a="toggleT" data-id="${t.id}" data-on="${t.is_active}">${t.is_active?T('إيقاف'):T('تفعيل')}</button> <button class="btn r s" data-a="delT" data-id="${t.id}">${T('حذف')}</button></td></tr>`}).join('');
+  m.innerHTML=`<h2>${T('إدارة المدرسين')}</h2><div class="box form"><label>${T('الاسم')}<input id="tn"></label><label>${T('رقم التليفون')}<input id="tp" inputmode="tel"></label><label>${T('الباسورد')}<input id="tw" type="text" autocomplete="off"></label><button class="btn" data-a="addT">${T('إضافة مدرس')}</button></div>
+  <p class="empty" style="padding:0 0 10px">كل مدرس بياخد 7 أيام مجانًا من أول مرة يسجل فيها دخول 🎁</p>
+  <div class="box tw">${rows?`<table><tr><th>الاسم</th><th>التليفون</th><th>الحالة</th><th></th></tr>${rows}</table>`:'<div class="empty">مفيش مدرسين لسه</div>'}</div>`;
+};
+A.addT=async()=>{
+  const n=$('#tn').value.trim(),p=norm($('#tp').value),w=$('#tw').value;
+  if(!n||!p||w.length<6)return toast('اكتبي الاسم والتليفون وباسورد 6 حروف على الأقل',1);
+  const {data,error}=await sb2.auth.signUp({email:p+'@hader.app',password:w,options:{data:{name:n}}});
+  if(error)return toast(error.message,1);
+  if(!data.user||!data.user.identities?.length)return toast('رقم التليفون ده مسجل قبل كده',1);
+  let r;for(let i=0;i<5;i++){r=await sb.from('teachers').update({name:n,is_active:true}).eq('user_id',data.user.id).select();if(r.data?.length)break;await new Promise(s=>setTimeout(s,500))}
+  if(ok(r)){toast(`تمت إضافة ${n} 💗`);reload()}
+};
+A.toggleT=async d=>{if(ok(await sb.from('teachers').update({is_active:d.on!=='true'}).eq('id',d.id)))reload()};
+A.delT=async d=>{if(confirm('حذف المدرس وكل بياناته نهائيًا؟'))if(ok(await sb.rpc('delete_teacher',{tid:d.id}))){toast('تم الحذف');reload()}};
+V.price=m=>{
+  m.innerHTML=`<h2>${T('سعر الاشتراك')}</h2><div class="box form"><label>سعر الاشتراك الشهري (ج.م)<input id="pr" type="number" min="0" value="${esc(price())}"></label><button class="btn" data-a="savePrice">${T('حفظ')}</button></div>`;
+};
+A.savePrice=async()=>{if(ok(await sb.from('settings').upsert({key:'price',value:String($('#pr').value||0)})))toast('تم حفظ السعر 💗'),reload()};
+V.subs=m=>{
+  const rows=D.teachers.map(t=>{const i=tinfo(t);
+    return `<tr><td>${esc(t.name)}</td><td dir="ltr">${esc(t.phone)}</td><td><span class="badge ${i.c}">${i.l}</span></td><td>${t.trial_end||'—'}</td><td>${t.sub_end||'—'}</td><td><button class="btn s" data-a="renew" data-id="${t.id}">${T('تجديد')}</button></td></tr>`}).join('');
+  m.innerHTML=`<h2>${T('اشتراك المدرسين')}</h2><p style="margin-bottom:10px">سعر الشهر: <b>${esc(price())}</b> ج.م</p><div class="box tw">${rows?`<table><tr><th>المدرس</th><th>التليفون</th><th>الحالة</th><th>نهاية المجاني</th><th>نهاية الاشتراك</th><th></th></tr>${rows}</table>`:'<div class="empty">مفيش مدرسين</div>'}</div>`;
+};
+A.renew=async d=>{
+  const t=D.teachers.find(x=>x.id===d.id),n=parseInt(prompt(`مدة التجديد بالشهور؟ (السعر ${price()} ج.م للشهر)`,'1'));if(!(n>0))return;
+  const base=t.sub_end&&t.sub_end>=today()?t.sub_end:today();
+  if(ok(await sb.from('teachers').update({is_active:true,sub_start:base===today()?today():t.sub_start,sub_end:addM(base,n)}).eq('id',d.id))){toast(`تم التجديد — ${n*Number(price())} ج.م`);reload()}
+};
+
+/* ---------- البحث (فوق في كل صفحة) ---------- */
+const nz=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+function doSearch(v){
+  const box=$('#qr'),q=nz(v),dg=norm(v);
+  if(!q){box.classList.add('hide');return}
+  const hit=(name,ph)=>nz(name).includes(q)||(dg.length>=2&&norm(ph).includes(dg));
+  const sec=(t,arr)=>arr.length?`<h4>${t}</h4>`+arr.join(''):'';
+  const it=(view,a,b)=>`<button data-a="sgo" data-v="${view}">${esc(a)}<small>${esc(b)}</small></button>`;
+  let h;
+  if(S.u.role==='owner')h=sec('👩‍🏫 المدرسين',D.teachers.filter(t=>hit(t.name,t.phone)).slice(0,15).map(t=>it('subs',t.name,`${t.phone} — ${tinfo(t).l}`)));
+  else h=sec('👧 الطلاب',st().filter(s=>hit(s.name,s.parent_phone)).slice(0,12).map(s=>it('students',s.name,`${gname(s.group_id)} — ${s.parent_phone||'—'}`)))
+      +sec('👥 المجموعات',gr().filter(g=>nz(g.name).includes(q)).slice(0,8).map(g=>it('groups',g.name,`${g.language} — ${st().filter(s=>s.group_id===g.id).length} طالب`)));
+  box.innerHTML=h||'<div class="empty">مفيش نتيجة</div>';box.classList.remove('hide');
+}
+addEventListener('input',e=>{if(e.target.id==='q')doSearch(e.target.value)});
+addEventListener('focusin',e=>{if(e.target.id==='q'&&e.target.value)doSearch(e.target.value)});
+addEventListener('click',e=>{if(!e.target.closest('.sw'))$('#qr')?.classList.add('hide')});
+A.sgo=d=>{$('#q').value='';$('#qr').classList.add('hide');go(d.v)};
+
+/* ---------- تشغيل ---------- */
+async function boot(){
+  applyLang();
+  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+  if(!FIREBASE_READY)return loginScreen();
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return loginScreen();
+  await enter(session.user);
+}
+boot();
+</script>
+</body>
+</html>

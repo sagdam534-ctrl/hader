@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function owner() { return signedIn() && me().role == 'owner'; }
+    function ownsTeacher(tid) {
+      return signedIn() && exists(/databases/$(database)/documents/teachers/$(tid)) &&
+        get(/databases/$(database)/documents/teachers/$(tid)).data.user_id == request.auth.uid;
+    }
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn() && (request.auth.uid == uid || owner());
+      allow update: if signedIn() && request.auth.uid == uid;
+      allow delete: if owner();
+    }
+    match /teachers/{tid} {
+      allow create: if signedIn() && request.resource.data.user_id == request.auth.uid;
+      allow read: if signedIn() && (resource.data.user_id == request.auth.uid || owner());
+      allow update: if signedIn() && (resource.data.user_id == request.auth.uid || owner());
+      allow delete: if owner();
+    }
+    match /settings/{key} {
+      allow read: if signedIn();
+      allow write: if owner();
+    }
+    match /subjects/{id} { allow read, write: if signedIn(); }
+    match /groups/{id} {
+      allow create: if ownsTeacher(request.resource.data.teacher_id);
+      allow read, delete: if ownsTeacher(resource.data.teacher_id);
+      allow update: if ownsTeacher(resource.data.teacher_id) && ownsTeacher(request.resource.data.teacher_id);
+    }
+    match /students/{id} {
+      allow create: if ownsTeacher(request.resource.data.teacher_id);
+      allow read, delete: if ownsTeacher(resource.data.teacher_id);
+      allow update: if ownsTeacher(resource.data.teacher_id) && ownsTeacher(request.resource.data.teacher_id);
+    }
+    match /attendance/{id} {
+      allow create: if ownsTeacher(request.resource.data.teacher_id);
+      allow read, delete: if ownsTeacher(resource.data.teacher_id);
+      allow update: if ownsTeacher(resource.data.teacher_id) && ownsTeacher(request.resource.data.teacher_id);
+    }
+    match /expenses/{id} {
+      allow create: if ownsTeacher(request.resource.data.teacher_id);
+      allow read, delete: if ownsTeacher(resource.data.teacher_id);
+      allow update: if ownsTeacher(resource.data.teacher_id) && ownsTeacher(request.resource.data.teacher_id);
+    }
+  }
+}
